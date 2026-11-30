@@ -57,6 +57,15 @@ resource "aws_security_group" "k8s-sg" {
   }
 
   ingress {
+    from_port = 8472
+    to_port   = 8472
+    protocol  = "udp"
+    cidr_blocks = [
+      data.aws_vpc.default.cidr_block
+    ]
+  }
+
+  ingress {
     from_port   = 30000
     to_port     = 32767
     protocol    = "tcp"
@@ -74,6 +83,16 @@ resource "aws_security_group" "k8s-sg" {
 
     cidr_blocks = [data.aws_vpc.default.cidr_block]
   }
+
+  # Calico BGP overlay networking
+  ingress {
+    description = "Calico BGP"
+    from_port   = 179
+    to_port     = 179
+    protocol    = "tcp"
+
+    cidr_blocks = [data.aws_vpc.default.cidr_block]
+  } 
 
   # Calico Typha - if deployed by the operator
   ingress {
@@ -111,15 +130,6 @@ resource "aws_security_group" "k8s-sg" {
       data.aws_vpc.default.cidr_block
     ]
 
-  }
-
-  ingress {
-    from_port = 8472
-    to_port   = 8472
-    protocol  = "udp"
-    cidr_blocks = [
-      data.aws_vpc.default.cidr_block
-    ]
   }
 
   ingress {

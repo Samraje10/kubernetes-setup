@@ -73,3 +73,6 @@ sudo cp /etc/kubernetes/admin.conf "$HOME/.kube/config"
 sudo chown "$(id -u):$(id -g)" "$HOME/.kube/config"
 
 kubectl apply -f https://github.com/flannel-io/flannel/releases/latest/download/kube-flannel.yml
+# kubectl delete -f https://github.com/flannel-io/flannel/releases/latest/download/kube-flannel.yml
+# kubectl apply -f https://raw.githubusercontent.com/projectcalico/calico/master/manifests/calico.yaml
+#kubectl delete -f https://raw.githubusercontent.com/projectcalico/calico/master/manifests/calico.yaml

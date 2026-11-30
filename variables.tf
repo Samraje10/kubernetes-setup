@@ -51,5 +51,6 @@ variable "workers" {
   type = list(string)
   default = [
     "worker-1",
+    "worker-2",
   ]
 }
