@@ -75,4 +75,19 @@ sudo chown "$(id -u):$(id -g)" "$HOME/.kube/config"
 kubectl apply -f https://github.com/flannel-io/flannel/releases/latest/download/kube-flannel.yml
 # kubectl delete -f https://github.com/flannel-io/flannel/releases/latest/download/kube-flannel.yml
 # kubectl apply -f https://raw.githubusercontent.com/projectcalico/calico/master/manifests/calico.yaml
-#kubectl delete -f https://raw.githubusercontent.com/projectcalico/calico/master/manifests/calico.yaml
+# kubectl delete -f https://raw.githubusercontent.com/projectcalico/calico/master/manifests/calico.yaml
+
+## ingress traefik 
+cd /home/ubuntu/k8s
+
+curl -fsSL -o get_helm.sh https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-4
+sleep 2
+
+sudo chmod 700 get_helm.sh
+./get_helm.sh
+
+# add helm repo , so when we install controller using helm , it should be part of helm repo on linux
+helm repo add traefik https://traefik.github.io/charts
+helm repo update
+
+
